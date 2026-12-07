@@ -46,6 +46,7 @@ export type ArchivedLift = Record<string, {
       week: TemplateProgramWeeks,
       month: Months,
       year: Year,
+      date: Date,
       totalDuration: number,
       notes: string,
       liftDataByID: Record<number, {

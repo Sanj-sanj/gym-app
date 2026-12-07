@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { format, startOfMonth, endOfMonth, eachDayOfInterval, addMonths, subMonths, isSameDay, getYear } from 'date-fns';
+import { userContext } from '../data/UserData';
 
 export default function Calendar() {
   const today = new Date();
@@ -8,6 +9,16 @@ export default function Calendar() {
   const startDay = startOfMonth(currentMonth).getDay(); // 0 Sunday
   const emptyCells = Array.from({ length: startDay }, () => null);
   const allDays = [...emptyCells, ...days];
+  const { archive } = userContext.get()
+  console.log(allDays)
+  console.log(currentMonth)
+  console.log(fof())
+  function fof () {
+    console.log(format(currentMonth.getMonth(), 'MMMM').slice(0,3))
+    console.log(new Date(currentMonth.getMonth()))
+    console.log(currentMonth.getMonth())
+   return archive[currentMonth.getFullYear()][format(currentMonth.getMonth(), 'MMMM').slice(0,3)]
+  }
 
   return (
     <div className="p-4 bg-white rounded shadow">
